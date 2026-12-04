@@ -1652,7 +1652,7 @@
         </div>
 
         <button type="button" onclick="showInvitationCard(2)" class="gold-btn">
-          Next: Event Details &amp; 18s List →
+          Next: Event Details
         </button>
       </div>
 
@@ -2145,14 +2145,14 @@
 
       if (roles.length > 0) {
         const formattedRoles = formatRolesGrammar(roles);
-        announcementEl.textContent = `"dear ${guestName} greetings i happy to announce that you are one of Jenicah's ${formattedRoles}. Now don't be shy and let's enjoy this milestone."`;
+        announcementEl.textContent = `"dear ${guestName} greetings I happy to announce that you are one of Jenicah's ${formattedRoles}. Now don't be shy and let's enjoy this milestone."`;
 
         badgesContainer.innerHTML = roles.map(role => {
           const icon = role === "18 Candles" ? "🕯️" : role === "18 Shots" ? "🥂" : "🎁";
           return `<span class="role-badge-chip">${icon} ${role}</span>`;
         }).join("");
       } else {
-        announcementEl.textContent = `"dear ${guestName} greetings i happy to announce that you are warmly invited to celebrate Jenicah's 18th Debut milestone. Now don't be shy and let's enjoy this special night together!"`;
+        announcementEl.textContent = `"dear ${guestName} greetings I happy to announce that you are warmly invited to celebrate Jenicah's 18th Debut milestone. Now don't be shy and let's enjoy this special night together!"`;
         badgesContainer.innerHTML = `<span class="role-badge-chip">✨ Honored Debut Guest</span>`;
       }
     }
