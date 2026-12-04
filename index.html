@@ -1,0 +1,2965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Jenicah's 18th Debut Invitation</title>
+
+  <!-- Google Fonts: Cormorant Garamond, Cinzel, Great Vibes, and Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy-bg: #0c1d42;
+      --navy-deep: #07122b;
+      --navy-card: #0a1838;
+      --envelope-body: #112654;
+      --envelope-flap: #152e64;
+      --envelope-side: #0e214a;
+      --gold-light: #f9e79f;
+      --gold-mid: #d4af37;
+      --gold-dark: #9c7818;
+      --gold-border: rgba(212, 175, 55, 0.42);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --emerald-light: #6ee7b7;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      width: 100%;
+      background-color: var(--navy-bg);
+      background-image: radial-gradient(circle at 50% 35%, #17326d 0%, #0c1d42 58%, #07122b 100%);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    ::selection {
+      background: rgba(251, 191, 36, 0.3);
+      color: #fde68a;
+    }
+
+    /* Subtle paper grain texture overlay */
+    .paper-texture {
+      background-image:
+        radial-gradient(circle at 50% 35%, #17326d 0%, #0c1d42 58%, #07122b 100%),
+        radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0),
+        radial-gradient(rgba(0, 0, 0, 0.14) 1px, transparent 0);
+      background-size: 100% 100%, 24px 24px, 24px 24px;
+      background-position: 0 0, 0 0, 12px 12px;
+    }
+
+    .font-cinzel { font-family: 'Cinzel', serif; }
+    .font-serif-luxury { font-family: 'Cormorant Garamond', serif; }
+    .font-script { font-family: 'Great Vibes', cursive; }
+    .hidden { display: none !important; }
+
+    /* Fullscreen Particle & Confetti Canvas */
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* ============================================================
+       FLOATING TOP HEADER BAR
+       ============================================================ */
+    .top-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1rem;
+      pointer-events: none;
+    }
+
+    @media (min-width: 640px) {
+      .top-header {
+        padding: 0.9rem 1.5rem;
+      }
+    }
+
+    .header-badge {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(9, 22, 52, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      padding: 0.4rem 0.85rem;
+      border-radius: 9999px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #fbbf24;
+      box-shadow: 0 0 8px #fbbf24;
+      animation: dotPulse 1.8s infinite ease-in-out;
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { transform: scale(0.95); opacity: 0.75; }
+      50% { transform: scale(1.35); opacity: 1; }
+    }
+
+    .header-badge-text {
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      color: rgba(253, 230, 138, 0.95);
+      font-weight: 600;
+    }
+
+    .header-actions {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(9, 22, 52, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      color: #fde68a;
+      padding: 0.48rem 0.9rem;
+      border-radius: 9999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .pill-btn:hover {
+      background: #112654;
+      border-color: rgba(251, 191, 36, 0.75);
+      transform: translateY(-1px);
+    }
+
+    .pill-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .unread-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.25rem;
+      height: 1.25rem;
+      padding: 0 0.35rem;
+      border-radius: 9999px;
+      background: #ef4444;
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.7);
+      animation: dotPulse 1.5s infinite ease-in-out;
+    }
+
+    .hide-mobile {
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .hide-mobile {
+        display: inline;
+      }
+    }
+
+    /* ============================================================
+       TOAST NOTIFICATION BANNER
+       ============================================================ */
+    .toast-banner {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 75;
+      max-width: min(92vw, 28rem);
+      background: rgba(10, 24, 56, 0.96);
+      border: 1px solid rgba(251, 191, 36, 0.65);
+      color: #fef3c7;
+      padding: 0.75rem 1.1rem;
+      border-radius: 1rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(12px);
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      animation: fadeSlideUp 0.3s ease forwards;
+    }
+
+    /* Admin Real-Time RSVP Alert Banner */
+    .admin-rsvp-alert {
+      position: fixed;
+      top: 4.5rem;
+      right: 1rem;
+      z-index: 85;
+      max-width: min(92vw, 24rem);
+      background: linear-gradient(145deg, #064e3b 0%, #065f46 100%);
+      border: 1px solid #34d399;
+      color: #ecfdf5;
+      padding: 0.9rem 1.1rem;
+      border-radius: 1rem;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      animation: fadeSlideUp 0.35s ease forwards;
+    }
+
+    /* ============================================================
+       MAIN CONTAINER
+       ============================================================ */
+    .main-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 5.25rem 1rem 3rem;
+      width: 100%;
+      max-width: 56rem;
+      margin: 0 auto;
+      z-index: 10;
+    }
+
+    /* ============================================================
+       ENVELOPE DESIGN (Matching Reference Image)
+       ============================================================ */
+    .envelope-section {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      margin: auto 0;
+    }
+
+    .envelope-intro {
+      margin-bottom: 1.75rem;
+    }
+
+    .subtitle-kicker {
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.28em;
+      color: rgba(252, 211, 77, 0.92);
+      text-transform: uppercase;
+      margin: 0 0 0.45rem;
+    }
+
+    @media (min-width: 640px) {
+      .subtitle-kicker {
+        font-size: 0.85rem;
+      }
+    }
+
+    .hero-script-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(3.2rem, 10vw, 4.75rem);
+      line-height: 1.1;
+      margin: 0;
+      padding: 0.15rem 0;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.45));
+    }
+
+    .hero-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1rem, 3vw, 1.2rem);
+      color: rgba(203, 213, 225, 0.92);
+      margin: 0.3rem 0 0;
+    }
+
+    .envelope-stage {
+      perspective: 1400px;
+      width: min(92vw, 520px);
+      aspect-ratio: 1.42 / 1;
+      position: relative;
+      margin: 0 auto;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, #152e64 0%, #0f224d 100%);
+      border-radius: 6px;
+      box-shadow:
+        0 28px 60px rgba(3, 9, 24, 0.78),
+        0 10px 24px rgba(0, 0, 0, 0.48),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+      overflow: visible;
+    }
+
+    .envelope-wrapper::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 6px;
+      background-image: repeating-linear-gradient(
+        45deg,
+        rgba(255, 255, 255, 0.014) 0px,
+        rgba(255, 255, 255, 0.014) 2px,
+        transparent 2px,
+        transparent 6px
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .env-left-flap {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #132a5c 0%, #0e2049 100%);
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+      border-radius: 6px 0 0 6px;
+      z-index: 2;
+      filter: drop-shadow(2px 0 4px rgba(4, 11, 28, 0.42));
+    }
+
+    .env-right-flap {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(225deg, #132a5c 0%, #0e2049 100%);
+      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+      border-radius: 0 6px 6px 0;
+      z-index: 2;
+      filter: drop-shadow(-2px 0 4px rgba(4, 11, 28, 0.42));
+    }
+
+    .env-bottom-flap {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, #0d1e46 0%, #142c61 85%, #183470 100%);
+      clip-path: polygon(0 100%, 50% 47%, 100% 100%);
+      border-radius: 0 0 6px 6px;
+      z-index: 3;
+      filter: drop-shadow(0 -4px 8px rgba(4, 10, 26, 0.58));
+    }
+
+    .env-inner-card {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      bottom: 8%;
+      height: 82%;
+      background: linear-gradient(180deg, #fdfbf7 0%, #f5eedc 100%);
+      border: 1px solid #d4af37;
+      border-radius: 6px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.42);
+      transform: translateY(0);
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+    }
+
+    .envelope-open .env-inner-card {
+      transform: translateY(-38%);
+      z-index: 4;
+    }
+
+    .env-inner-kicker {
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.24em;
+      color: #112654;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .env-inner-name {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.25rem;
+      color: #9c7818;
+      margin: 0.15rem 0;
+      line-height: 1.1;
+    }
+
+    .env-inner-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.85rem;
+      color: #1e3a7a;
+      margin: 0;
+    }
+
+    .env-top-flap-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 60%;
+      z-index: 5;
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+      filter: drop-shadow(0 10px 14px rgba(3, 8, 22, 0.68));
+    }
+
+    .envelope-open .env-top-flap-container {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .env-top-flap {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, #183470 0%, #122859 75%, #0f224d 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 96%);
+      border-radius: 6px 6px 0 0;
+      position: relative;
+    }
+
+    .env-top-flap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, transparent 20%);
+      pointer-events: none;
+    }
+
+    /* Gold Wax Seal Button */
+    .wax-seal-btn {
+      position: absolute;
+      top: 56%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: clamp(78px, 18vw, 104px);
+      height: clamp(78px, 18vw, 104px);
+      z-index: 10;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+      filter: drop-shadow(0 8px 14px rgba(2, 6, 18, 0.72));
+    }
+
+    .wax-seal-btn:hover {
+      transform: translate(-50%, -50%) scale(1.07);
+    }
+
+    .wax-seal-btn:active {
+      transform: translate(-50%, -50%) scale(0.96);
+    }
+
+    .envelope-open .wax-seal-btn {
+      opacity: 0;
+      transform: translate(-50%, -85%) scale(1.18);
+      pointer-events: none;
+    }
+
+    @keyframes pulseGoldGlow {
+      0%, 100% {
+        filter: drop-shadow(0 8px 14px rgba(2, 6, 18, 0.75)) drop-shadow(0 0 8px rgba(212, 175, 55, 0.28));
+      }
+      50% {
+        filter: drop-shadow(0 8px 16px rgba(2, 6, 18, 0.8)) drop-shadow(0 0 22px rgba(246, 226, 153, 0.68));
+      }
+    }
+
+    .wax-seal-pulse {
+      animation: pulseGoldGlow 2.8s infinite ease-in-out;
+    }
+
+    .envelope-cta-wrap {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .helper-muted {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* ============================================================
+       SHARED LUXURY GOLD & GLASSMORPHIC CARDS & BUTTONS
+       ============================================================ */
+    .gold-foil-text {
+      background: linear-gradient(135deg, #f9e79f 0%, #d4af37 45%, #aa8018 75%, #f3d779 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .gold-border-card {
+      background: linear-gradient(165deg, rgba(16, 36, 80, 0.94) 0%, rgba(9, 21, 50, 0.97) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      box-shadow:
+        0 24px 55px rgba(2, 8, 23, 0.75),
+        inset 0 0 0 1px rgba(246, 226, 153, 0.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .gold-border-card {
+        padding: 2.25rem;
+      }
+    }
+
+    .gold-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, #e6c665 0%, #c89d28 55%, #a87e14 100%);
+      color: #091532;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 9999px;
+      padding: 0.85rem 1.75rem;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .gold-btn-rect {
+      border-radius: 0.85rem;
+      width: 100%;
+      padding: 0.95rem 1.5rem;
+    }
+
+    .gold-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(212, 175, 55, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      filter: brightness(1.05);
+    }
+
+    .gold-btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .gold-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      filter: grayscale(0.4);
+    }
+
+    .outline-gold-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.72rem 1.35rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      background: transparent;
+      color: #fde68a;
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .outline-gold-btn:hover {
+      background: rgba(251, 191, 36, 0.12);
+    }
+
+    /* ============================================================
+       STEP 2: REQUIRED MESSAGE & PHOTO GATEKEEPER
+       ============================================================ */
+    .gatekeeper-section {
+      width: 100%;
+      max-width: 36rem;
+      margin: 0 auto;
+    }
+
+    .step-pill {
+      display: inline-block;
+      padding: 0.3rem 0.9rem;
+      border-radius: 9999px;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #fcd34d;
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-heading-serif {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.85rem, 5vw, 2.35rem);
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.15;
+    }
+
+    .section-desc {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin: 0.65rem 0 0;
+    }
+
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      margin-top: 1.5rem;
+    }
+
+    .field-label {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(253, 230, 138, 0.92);
+      margin-bottom: 0.45rem;
+    }
+
+    .req-star {
+      color: #fb7185;
+    }
+
+    .luxury-input,
+    .luxury-textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: 0.85rem;
+      background: rgba(7, 19, 46, 0.92);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .luxury-input::placeholder,
+    .luxury-textarea::placeholder {
+      color: #94a3b8;
+    }
+
+    .luxury-input:focus,
+    .luxury-textarea:focus {
+      outline: none;
+      border-color: #fbbf24;
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.18);
+    }
+
+    .luxury-textarea {
+      resize: vertical;
+      min-height: 5.5rem;
+    }
+
+    .field-hint {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin: 0.35rem 0 0;
+    }
+
+    .photo-dropzone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 155px;
+      padding: 1.1rem;
+      border-radius: 1rem;
+      border: 2px dashed rgba(251, 191, 36, 0.45);
+      background: rgba(7, 19, 46, 0.72);
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .photo-dropzone:hover {
+      background: rgba(13, 31, 72, 0.85);
+      border-color: #fcd34d;
+    }
+
+    .upload-icon-circle {
+      width: 3rem;
+      height: 3rem;
+      border-radius: 50%;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 0.6rem;
+      color: #fcd34d;
+    }
+
+    .photo-preview-img {
+      max-height: 13rem;
+      max-width: 100%;
+      border-radius: 0.75rem;
+      object-fit: contain;
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      margin-bottom: 0.5rem;
+    }
+
+    .hint-status {
+      text-align: center;
+      font-size: 0.76rem;
+      color: rgba(252, 211, 77, 0.85);
+      margin: 0.65rem 0 0;
+    }
+
+    .hint-status.ready {
+      color: var(--emerald-light);
+    }
+
+    /* ============================================================
+       STEP 3: MULTI-CARD INVITATION FLOW
+       ============================================================ */
+    .invitation-section {
+      width: 100%;
+      max-width: 44rem;
+      margin: 0 auto;
+    }
+
+    .progress-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .dot-btn {
+      height: 0.55rem;
+      width: 0.65rem;
+      border-radius: 9999px;
+      border: none;
+      background: rgba(251, 191, 36, 0.3);
+      cursor: pointer;
+      padding: 0;
+      transition: width 0.3s ease, background 0.3s ease;
+    }
+
+    .dot-btn.active {
+      width: 2rem;
+      background: #fbbf24;
+    }
+
+    .text-center { text-align: center; }
+
+    .role-badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .role-badge-chip {
+      padding: 0.32rem 0.9rem;
+      border-radius: 9999px;
+      background: rgba(251, 191, 36, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      color: #fde68a;
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .announcement-box {
+      background: rgba(7, 19, 46, 0.88);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      border-radius: 1.15rem;
+      padding: 1.4rem 1.25rem;
+      margin-bottom: 1.75rem;
+      box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    @media (min-width: 640px) {
+      .announcement-box {
+        padding: 1.85rem 2rem;
+      }
+    }
+
+    .announcement-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.25rem, 3.6vw, 1.62rem);
+      line-height: 1.55;
+      color: #fffbeb;
+      font-weight: 600;
+      font-style: italic;
+      margin: 0;
+    }
+
+    /* Card 2 Grid Layouts */
+    .event-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    @media (min-width: 640px) {
+      .event-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .info-tile {
+      background: rgba(7, 19, 46, 0.82);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      border-radius: 1rem;
+      padding: 1rem;
+    }
+
+    .info-tile-kicker {
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      color: #fcd34d;
+      text-transform: uppercase;
+      margin: 0 0 0.25rem;
+    }
+
+    .info-tile-main {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0;
+    }
+
+    .info-tile-sub {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      margin: 0.2rem 0 0;
+    }
+
+    .roster-wrapper {
+      background: rgba(7, 19, 46, 0.78);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      border-radius: 1.15rem;
+      padding: 1.15rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .roster-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+
+    @media (min-width: 768px) {
+      .roster-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .roster-col {
+      background: rgba(12, 29, 66, 0.92);
+      border: 1px solid rgba(251, 191, 36, 0.22);
+      border-radius: 0.85rem;
+      padding: 0.9rem;
+    }
+
+    .roster-col-title {
+      font-family: 'Cinzel', serif;
+      color: #fcd34d;
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0 0 0.55rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.2);
+    }
+
+    .roster-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+      font-size: 0.78rem;
+      color: #e2e8f0;
+    }
+
+    .roster-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .roster-num {
+      color: rgba(251, 191, 36, 0.72);
+      font-size: 0.68rem;
+      min-width: 1.25rem;
+    }
+
+    .card-nav-row {
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 640px) {
+      .card-nav-row {
+        flex-direction: row;
+      }
+    }
+
+    /* Card 3 Thank You & Attendance Confirm */
+    .thankyou-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 3vw, 1.32rem);
+      color: #e2e8f0;
+      max-width: 32rem;
+      margin: 0 auto 1.65rem;
+      line-height: 1.6;
+    }
+
+    .thankyou-sig {
+      display: block;
+      font-style: normal;
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      color: #fcd34d;
+      margin-top: 0.55rem;
+    }
+
+    .rsvp-box {
+      background: rgba(7, 19, 46, 0.92);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 1.15rem;
+      padding: 1.4rem;
+      max-width: 27rem;
+      margin: 0 auto;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .confirmed-ticket {
+      background: linear-gradient(145deg, #0e2454 0%, #07132e 100%);
+      border: 2px solid #fbbf24;
+      border-radius: 1.15rem;
+      padding: 1.5rem;
+      max-width: 27rem;
+      margin: 0.5rem auto 0;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+    }
+
+    .check-circle {
+      width: 3rem;
+      height: 3rem;
+      border-radius: 50%;
+      background: rgba(251, 191, 36, 0.18);
+      border: 1px solid #fbbf24;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 0.75rem;
+      color: #fcd34d;
+    }
+
+    /* ============================================================
+       DEVELOPER / ADMIN DASHBOARD MODAL
+       ============================================================ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(4, 10, 26, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      overflow-y: auto;
+      padding: 1rem;
+    }
+
+    .dev-modal-shell {
+      max-width: 64rem;
+      margin: 1rem auto;
+      background: #0b1b3d;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 1.5rem;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75);
+      overflow: hidden;
+    }
+
+    .dev-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.25rem 1.5rem;
+      background: #07122b;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.25);
+    }
+
+    .dev-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .dev-tool-btn {
+      padding: 0.48rem 0.85rem;
+      border-radius: 0.65rem;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      color: #fde68a;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .dev-tool-btn:hover {
+      background: rgba(251, 191, 36, 0.26);
+    }
+
+    .dev-close-btn {
+      padding: 0.45rem;
+      border-radius: 0.65rem;
+      background: #1e293b;
+      border: none;
+      color: #cbd5e1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dev-close-btn:hover {
+      background: #334155;
+      color: #ffffff;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+      padding: 1.25rem 1.5rem;
+      background: #091634;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.2);
+    }
+
+    @media (min-width: 640px) {
+      .stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .stat-card {
+      background: #0e224d;
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      border-radius: 1rem;
+      padding: 0.9rem 1rem;
+    }
+
+    .stat-card.wide-mobile {
+      grid-column: span 2;
+    }
+
+    @media (min-width: 640px) {
+      .stat-card.wide-mobile {
+        grid-column: span 1;
+      }
+    }
+
+    .stat-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .stat-val {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #fcd34d;
+      margin: 0.25rem 0 0;
+    }
+
+    .dev-tabs {
+      display: flex;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem 0;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.2);
+    }
+
+    .dev-tab-btn {
+      padding: 0.65rem 1rem;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .dev-tab-btn.active {
+      border-bottom-color: #fbbf24;
+      color: #fcd34d;
+    }
+
+    .dev-body {
+      padding: 1.5rem;
+    }
+
+    .submissions-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 768px) {
+      .submissions-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .submission-card {
+      background: #091634;
+      border: 1px solid rgba(251, 191, 36, 0.26);
+      border-radius: 1rem;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .submission-photo-box {
+      position: relative;
+      background: #050d21;
+      height: 14.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .submission-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .submission-photo-box:hover img {
+      transform: scale(1.04);
+    }
+
+    .photo-badge-overlay {
+      position: absolute;
+      bottom: 0.55rem;
+      right: 0.55rem;
+      background: rgba(0, 0, 0, 0.75);
+      color: #fde68a;
+      font-size: 0.68rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 9999px;
+      backdrop-filter: blur(4px);
+    }
+
+    .submission-content {
+      padding: 1.1rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .submission-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .status-pill-confirmed {
+      padding: 0.2rem 0.6rem;
+      border-radius: 9999px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #6ee7b7;
+      font-size: 0.68rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .status-pill-viewed {
+      padding: 0.2rem 0.6rem;
+      border-radius: 9999px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      color: #fcd34d;
+      font-size: 0.68rem;
+      white-space: nowrap;
+    }
+
+    .submission-msg-box {
+      background: rgba(14, 34, 77, 0.8);
+      border: 1px solid rgba(251, 191, 36, 0.16);
+      border-radius: 0.75rem;
+      padding: 0.75rem;
+      margin-top: 0.65rem;
+      font-size: 0.84rem;
+      color: #e2e8f0;
+      font-style: italic;
+      line-height: 1.5;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 1rem;
+      border: 1px solid rgba(251, 191, 36, 0.25);
+    }
+
+    .attendees-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.85rem;
+    }
+
+    .attendees-table th {
+      background: #07122b;
+      color: #fcd34d;
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.25);
+    }
+
+    .attendees-table td {
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.12);
+      color: #e2e8f0;
+    }
+
+    /* Photo Lightbox */
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: rgba(0, 0, 0, 0.92);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .lightbox-inner {
+      max-width: 48rem;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .lightbox-inner img {
+      max-height: 76vh;
+      max-width: 100%;
+      border-radius: 1rem;
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+      object-fit: contain;
+    }
+
+    /* Smooth Card Entrance */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-card-enter {
+      animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #08132d;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27468a;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #d4af37;
+    }
+  </style>
+
+</head>
+<body class="paper-texture">
+
+  <!-- Fullscreen Particles & Confetti Canvas -->
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- Floating Top Controls (Music Toggle & Developer Portal Button) -->
+  <header class="top-header">
+    <!-- Left Badge -->
+    <div class="header-badge">
+      <span class="pulse-dot"></span>
+      <span class="header-badge-text">JENICAH @ 18</span>
+    </div>
+
+    <!-- Right Controls: Music & Admin -->
+    <div class="header-actions">
+      <!-- Music Toggle -->
+      <button id="musicToggleBtn" type="button" onclick="toggleRomanticMusic()" aria-label="Toggle Romantic Happy Birthday Music" class="pill-btn">
+        <svg id="musicIconOn" class="hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+    <!-- Right Controls: Music & Admin (Admin button is dynamically injected ONLY if ?admin=jenicah2026) -->
+    <div id="headerActionsContainer" class="header-actions">
+      <!-- Music Toggle -->
+      <button id="musicToggleBtn" type="button" onclick="toggleRomanticMusic()" aria-label="Toggle Romantic Happy Birthday Music" class="pill-btn">
+        <svg id="musicIconOn" class="hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" />
+        </svg>
+        <svg id="musicIconOff" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+        </svg>
+        <span id="musicStatusLabel" class="hide-mobile">Play Music</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Toast / Custom Notification Banner (Replaces alert()) -->
+  <div id="toastBanner" class="toast-banner hidden">
+    <span style="color:#fbbf24; font-size:1.1rem;">✦</span>
+    <span id="toastMessage" style="line-height:1.4;"></span>
+  </div>
+
+  <!-- Admin Live RSVP Notification Banner (Only created in Admin Mode) -->
+  <div id="adminRsvpAlertBanner" class="admin-rsvp-alert hidden"></div>
+
+  <!-- =====================================================================
+       MAIN STAGE
+       ===================================================================== -->
+  <main class="main-stage">
+
+    <!-- STEP 1: MIDNIGHT NAVY ENVELOPE WITH GOLD CRESCENT & DIAMOND WAX SEAL -->
+    <section id="stepEnvelope" class="envelope-section animate-card-enter">
+      <div class="envelope-intro">
+        <p class="subtitle-kicker">You Are Cordially Invited</p>
+        <h1 class="hero-script-title gold-foil-text">Jenicah's 18th</h1>
+        <p class="hero-tagline">A Night of Elegance &amp; Milestone Memories</p>
+      </div>
+
+      <!-- Envelope Visual Matching Reference Image -->
+      <div id="envelopeStage" class="envelope-stage">
+        <div class="envelope-wrapper">
+          <!-- Side & Bottom Folds -->
+          <div class="env-left-flap"></div>
+          <div class="env-right-flap"></div>
+          <div class="env-bottom-flap"></div>
+
+          <!-- Inner Card Preview -->
+          <div class="env-inner-card">
+            <p class="env-inner-kicker">Official Debut Invitation</p>
+            <p class="env-inner-name">Jenicah</p>
+            <p class="env-inner-sub">Eighteenth Birthday Celebration</p>
+          </div>
+
+          <!-- Top Pointed Triangular Flap -->
+          <div class="env-top-flap-container">
+            <div class="env-top-flap"></div>
+          </div>
+
+          <!-- Custom Gold Wax Seal (Organic wavy rim + Diamond/Crown + Crescent Moon + Star) -->
+          <button id="waxSealBtn" type="button" onclick="openEnvelope()" aria-label="Open Envelope" class="wax-seal-btn wax-seal-pulse">
+            <svg viewBox="0 0 200 200" style="width:100%; height:100%; overflow:visible;">
+              <defs>
+                <radialGradient id="waxGoldBase" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#f7e39c" />
+                  <stop offset="32%" stop-color="#dfb74c" />
+                  <stop offset="72%" stop-color="#b68922" />
+                  <stop offset="100%" stop-color="#7c590c" />
+                </radialGradient>
+
+                <linearGradient id="waxRimHighlight" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fff0b8" />
+                  <stop offset="45%" stop-color="#cfa234" />
+                  <stop offset="100%" stop-color="#6e4d08" />
+                </linearGradient>
+
+                <linearGradient id="waxInnerPool" x1="15%" y1="15%" x2="85%" y2="85%">
+                  <stop offset="0%" stop-color="#a87c19" />
+                  <stop offset="50%" stop-color="#cfa234" />
+                  <stop offset="100%" stop-color="#f2d67c" />
+                </linearGradient>
+
+                <filter id="embossShadow" x="-15%" y="-15%" width="130%" height="130%">
+                  <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#4a3203" flood-opacity="0.65"/>
+                </filter>
+              </defs>
+
+              <!-- Organic Irregular Hand-Stamped Wax Blob Outer Rim -->
+              <path d="M100,14 
+                       C118,12 134,23 148,33 
+                       C163,43 181,53 184,72 
+                       C187,90 178,107 181,125 
+                       C184,144 176,164 159,173 
+                       C142,182 124,178 107,185 
+                       C90,192 72,188 57,177 
+                       C42,166 23,157 18,139 
+                       C13,121 22,102 19,84 
+                       C16,65 25,45 42,35 
+                       C59,25 82,16 100,14 Z" 
+                    fill="url(#waxGoldBase)" 
+                    stroke="url(#waxRimHighlight)" 
+                    stroke-width="3.5" />
+
+              <!-- Secondary Raised Wax Lip -->
+              <path d="M100,22 
+                       C116,20 130,30 143,39 
+                       C156,48 172,57 175,74 
+                       C178,90 170,106 173,122 
+                       C175,139 168,157 153,165 
+                       C138,173 122,169 106,176 
+                       C90,182 74,178 61,168 
+                       C48,158 31,150 26,134 
+                       C22,118 30,101 27,84 
+                       C24,67 32,50 48,41 
+                       C63,32 84,24 100,22 Z" 
+                    fill="none" 
+                    stroke="rgba(255, 244, 194, 0.45)" 
+                    stroke-width="2" />
+
+              <!-- Recessed Circular Stamp Bed -->
+              <circle cx="100" cy="100" r="62" fill="url(#waxInnerPool)" stroke="#7c580b" stroke-width="2.5" />
+              <circle cx="100" cy="100" r="57" fill="none" stroke="#f7e39c" stroke-width="1.2" opacity="0.7" />
+
+              <!-- Embossed Motif Group: Faceted Diamond/Crown + Crescent Moon + Star -->
+              <g filter="url(#embossShadow)">
+                <!-- Top Faceted Diamond / Crown Emblem -->
+                <polygon points="84,54 116,54 123,62 100,77 77,62" fill="none" stroke="#f9e69e" stroke-width="2.6" stroke-linejoin="round"/>
+                <polyline points="77,62 123,62" fill="none" stroke="#f9e69e" stroke-width="2"/>
+                <polyline points="84,54 91,62 100,77 109,62 116,54" fill="none" stroke="#f9e69e" stroke-width="1.8" stroke-linejoin="round"/>
+                <polyline points="91,62 100,54 109,62" fill="none" stroke="#f9e69e" stroke-width="1.8" stroke-linejoin="round"/>
+
+                <!-- Crescent Moon -->
+                <path d="M118,75 
+                         A 35 35 0 1 0 126,125 
+                         A 29 29 0 1 1 118,75 Z" 
+                      fill="#f6df8b" 
+                      stroke="#7e5a0c" 
+                      stroke-width="1.2" />
+
+                <!-- 4-Point Sparkling Star -->
+                <path d="M131,115 L133.5,121.5 L140,124 L133.5,126.5 L131,133 L128.5,126.5 L122,124 L128.5,121.5 Z" 
+                      fill="#fff0b3" />
+              </g>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="envelope-cta-wrap">
+        <button type="button" onclick="openEnvelope()" class="gold-btn">
+          Tap Wax Seal to Open
+        </button>
+        <p class="helper-muted">Turn up your volume for romantic birthday music</p>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         STEP 2: REQUIRED MESSAGE & PHOTO UPLOAD GATEKEEPER
+         ===================================================================== -->
+    <section id="stepGatekeeper" class="gatekeeper-section hidden animate-card-enter">
+      <div class="gold-border-card">
+        <div class="text-center">
+          <span class="step-pill">Step 1 of 2 • Required Before Entering</span>
+          <h2 class="section-heading-serif gold-foil-text">
+            A Note &amp; Memory for Jenicah
+          </h2>
+          <p class="section-desc">
+            Before unlocking your personalized invitation card, please enter your <strong style="color:#fde68a;">True Name</strong>, leave a birthday message for Jenicah, and upload a <strong style="color:#fde68a;">picture together or a stolen picture of her</strong>!
+          </p>
+        </div>
+
+        <form id="gatekeeperForm" onsubmit="handleGatekeeperSubmit(event)" class="form-stack">
+          <!-- True Name Input -->
+          <div>
+            <label for="guestTrueName" class="field-label">
+              Your True Name <span class="req-star">*</span>
+            </label>
+            <input type="text" id="guestTrueName" required placeholder="e.g., Your Name"
+              oninput="validateGatekeeperForm()" class="luxury-input" />
+          </div>
+
+          <!-- Required Message for Jenicah -->
+          <div>
+            <label for="guestMessage" class="field-label">
+              Leave a Message for Jenicah <span class="req-star">*</span>
+            </label>
+            <textarea id="guestMessage" rows="3" required placeholder="Write your short funny message..."
+              oninput="validateGatekeeperForm()" class="luxury-textarea"></textarea>
+          </div>
+
+          <!-- Required Photo Upload -->
+          <div>
+            <label class="field-label">
+              Upload a Picture Together or Stolen Picture of Her <span class="req-star">*</span>
+            </label>
+
+            <label for="guestPhotoInput" id="photoDropZone" class="photo-dropzone">
+              <!-- Empty Upload Prompt -->
+              <div id="photoUploadPrompt">
+                <div class="upload-icon-circle">
+                  <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </div>
+                <p style="font-size:0.88rem; font-weight:600; color:#fde68a; margin:0;">Tap to Choose or Take a Photo</p>
+                <p class="field-hint">Supports JPG, PNG, HEIC • Required to unlock invitation</p>
+              </div>
+
+              <!-- Image Preview Container -->
+              <div id="photoPreviewContainer" class="hidden" style="width:100%; display:flex; flex-direction:column; align-items:center;">
+                <img id="photoPreviewImg" src="" alt="Uploaded preview" class="photo-preview-img" />
+                <span style="font-size:0.75rem; color:#fcd34d; text-decoration:underline;">Tap to change photo</span>
+              </div>
+
+              <input type="file" id="guestPhotoInput" accept="image/*" class="hidden" onchange="handlePhotoSelected(event)" />
+            </label>
+          </div>
+
+          <!-- Submit Button -->
+          <div style="padding-top:0.35rem;">
+            <button type="submit" id="proceedInvitationBtn" disabled class="gold-btn gold-btn-rect">
+              <span id="proceedBtnText">Proceed to Invitation</span>
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+            <p id="requirementHint" class="hint-status">
+              Please complete your name, message, and photo upload.
+            </p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         STEP 3: PERSONALIZED MULTI-CARD INVITATION FLOW
+         ===================================================================== -->
+    <section id="stepInvitation" class="invitation-section hidden">
+
+      <!-- Card Progress Indicator -->
+      <div class="progress-dots">
+        <button type="button" onclick="showInvitationCard(1)" id="dotCard1" class="dot-btn active" aria-label="Card 1"></button>
+        <button type="button" onclick="showInvitationCard(2)" id="dotCard2" class="dot-btn" aria-label="Card 2"></button>
+        <button type="button" onclick="showInvitationCard(3)" id="dotCard3" class="dot-btn" aria-label="Card 3"></button>
+      </div>
+
+      <!-- CARD 1: PERSONALIZED ROLE ANNOUNCEMENT -->
+      <div id="invCard1" class="gold-border-card text-center animate-card-enter">
+        <div style="display:flex; justify-content:center; margin-bottom:0.65rem;">
+          <svg width="40" height="40" style="color:#fbbf24;" viewBox="0 0 64 64" fill="none">
+            <path d="M22 14L32 8L42 14L38 20H26L22 14Z" stroke="currentColor" stroke-width="2" fill="rgba(212,175,55,0.2)"/>
+            <path d="M39 24A16 16 0 1 0 43 47A13 13 0 1 1 39 24Z" fill="currentColor"/>
+            <path d="M46 41L47.5 44.5L51 46L47.5 47.5L46 51L44.5 47.5L41 46L44.5 44.5Z" fill="#fde68a"/>
+          </svg>
+        </div>
+
+        <p class="subtitle-kicker" style="margin-bottom:0.25rem;">Official Invitation • Card 1 of 3</p>
+        <h2 class="hero-script-title gold-foil-text" style="margin-bottom:1rem;">Jenicah's 18th Debut</h2>
+
+        <!-- Dynamic Role Badges -->
+        <div id="roleBadgesContainer" class="role-badges-row"></div>
+
+        <!-- Exact Personalized Announcement Box -->
+        <div class="announcement-box">
+          <p id="personalizedAnnouncementText" class="announcement-quote"></p>
+        </div>
+
+        <button type="button" onclick="showInvitationCard(2)" class="gold-btn">
+          Next: Event Details &amp; 18s List →
+        </button>
+      </div>
+
+      <!-- CARD 2: EVENT DETAILS, ATTIRE & FULL 18s ROSTER -->
+      <div id="invCard2" class="gold-border-card hidden animate-card-enter">
+        <div class="text-center" style="margin-bottom:1.4rem;">
+          <p class="subtitle-kicker" style="margin-bottom:0.25rem;">Celebration Details • Card 2 of 3</p>
+          <h2 class="hero-script-title gold-foil-text" style="font-size:clamp(2.5rem, 8vw, 3.5rem);">The Royal Evening</h2>
+        </div>
+
+        <!-- Event Info Grid -->
+        <div class="event-grid">
+          <div class="info-tile">
+            <p class="info-tile-kicker">When</p>
+            <p class="info-tile-main">Sunday Evening</p>
+            <p class="info-tile-sub">5:00 PM Onwards</p>
+          </div>
+          <div class="info-tile">
+            <p class="info-tile-kicker">Where</p>
+            <p class="info-tile-main">#25 Atis St. Purok 3</p>
+            <p class="info-tile-sub">Quezon City, Metro Manila</p>
+          </div>
+          <div class="info-tile">
+            <p class="info-tile-kicker">Attire</p>
+            <p class="info-tile-main">Formal / Semi-Formal</p>
+            <p class="info-tile-sub">Any type of formal attire</p>
+          </div>
+        </div>
+
+       
+
+        <div class="card-nav-row">
+          <button type="button" onclick="showInvitationCard(1)" class="outline-gold-btn">
+            ← Previous
+          </button>
+          <button type="button" onclick="showInvitationCard(3)" class="gold-btn">
+            Next: Thank You &amp; Confirm →
+          </button>
+        </div>
+      </div>
+
+      <!-- CARD 3: THANK YOU & ATTENDANCE CONFIRMATION -->
+      <div id="invCard3" class="gold-border-card text-center hidden animate-card-enter">
+        <p class="subtitle-kicker" style="margin-bottom:0.35rem;">Final Step • Card 3 of 3</p>
+        <h2 class="hero-script-title gold-foil-text" style="margin-bottom:0.65rem;">Thank You</h2>
+
+        <p class="thankyou-quote">
+          "Your presence, love, and laughter are the greatest gifts I could ever ask for as I step into this new chapter of my life. Thank you for being part of my 18th milestone!"
+          <span class="thankyou-sig">— With Love, Jenicah</span>
+        </p>
+
+        <!-- Attendance Confirmation Box Right Below Thank You -->
+        <div id="rsvpConfirmBox" class="rsvp-box">
+          <p class="subtitle-kicker" style="margin-bottom:0.4rem;">Confirm Your Attendance</p>
+          <p style="font-size:0.84rem; color:var(--text-secondary); margin:0 0 1rem; line-height:1.5;">
+            Please verify or enter your <strong style="color:#ffffff;">True Name</strong> below and tap <strong style="color:#fcd34d;">Confirm</strong> to be added to Jenicah's official guest list.
+          </p>
+
+          <div style="display:flex; flex-direction:column; gap:0.85rem;">
+            <input type="text" id="confirmTrueNameInput" placeholder="Enter your True Name"
+              class="luxury-input" style="text-align:center; font-weight:600;" />
+
+            <button type="button" id="confirmAttendanceBtn" onclick="confirmGuestAttendance()" class="gold-btn gold-btn-rect">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>Confirm Attendance</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Confirmed Success Ticket -->
+        <div id="rsvpConfirmedTicket" class="confirmed-ticket hidden">
+          <div class="check-circle">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <p class="font-cinzel" style="font-size:0.72rem; letter-spacing:0.2em; color:#6ee7b7; text-transform:uppercase; font-weight:700; margin:0;">
+            Attendance Confirmed!
+          </p>
+          <h3 id="confirmedGuestDisplay" class="section-heading-serif" style="color:#ffffff; margin-top:0.25rem;"></h3>
+          <p id="confirmedRoleSummary" style="font-size:0.78rem; color:#fcd34d; margin:0.25rem 0 0;"></p>
+          <p style="font-size:0.78rem; color:var(--text-secondary); margin:0.75rem 0 0; line-height:1.5;">
+            Your true name, message, and photo have been saved for Jenicah. See you at the celebration!
+          </p>
+        </div>
+
+        <div style="margin-top:1.5rem; display:flex; justify-content:center;">
+          <button type="button" onclick="showInvitationCard(2)" class="outline-gold-btn">
+            ← Back to Details
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Admin / Developer Dashboard Container (Populated ONLY when ?admin=jenicah2026) -->
+  <div id="adminRootContainer"></div>
+
+  <!-- =====================================================================
+       APPLICATION LOGIC, SUPABASE REALTIME + LOCAL FALLBACK, MUSIC & FX
+       ===================================================================== -->
+   
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // ---------------------------------------------------------
+    // 0. CONFIGURATION (Paste your Supabase URL & Anon Key here)
+    // ---------------------------------------------------------
+    const SUPABASE_URL = "https://ydamhqkwiedqcisoyffq.supabase.co/rest/v1/";     
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlkYW1ocWt3aWVkcWNpc295ZmZxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzOTE1MzMsImV4cCI6MjExMTk2NzUzM30.gYDw8BkHXGoxkUsPjgiYhuE7PGpI2VK0RgXydR3ThEk";
+    const SUPABASE_TABLE = "debut_submissions";
+    const ADMIN_SECRET = "jenicah2026";
+
+    // Strict Admin Mode Check (?admin=jenicah2026)
+    const IS_ADMIN_MODE = new URLSearchParams(window.location.search).get("admin") === ADMIN_SECRET;
+
+    // ---------------------------------------------------------
+    // 1. ROSTER LISTS (18 Treasures is strictly Admin-only)
+    // ---------------------------------------------------------
+    const ROSTER_18_CANDLES = [
+      { display: "Annthonia", aliases: ["annthonia", "anthonia"] },
+      { display: "Kristen", aliases: ["kristen"] },
+      { display: "Rublyn (Ube)", aliases: ["rublyn", "ube", "rublyn or ube"] },
+      { display: "Marielle", aliases: ["marielle"] },
+      { display: "Maricar", aliases: ["maricar"] },
+      { display: "Daniel", aliases: ["daniel"] },
+      { display: "Ate Jen (Jenelyn)", aliases: ["ate jen", "jenelyn", "jen", "ate jenelyn"] },
+      { display: "Karen", aliases: ["karen"] },
+      { display: "Sancha", aliases: ["sancha"] },
+      { display: "Cassandra", aliases: ["cassandra"] },
+      { display: "Paris", aliases: ["paris"] },
+      { display: "Trisha", aliases: ["trisha"] },
+      { display: "John Dave", aliases: ["john dave", "johndave"] },
+      { display: "Raniah", aliases: ["raniah"] },
+      { display: "Justin", aliases: ["justin"] },
+      { display: "Myle", aliases: ["myle"] }
+    ];
+
+    const ROSTER_18_SHOTS = [
+      { display: "Maricar", aliases: ["maricar"] },
+      { display: "Marielle", aliases: ["marielle"] },
+      { display: "Kristen", aliases: ["kristen"] },
+      { display: "Daniel", aliases: ["daniel"] },
+      { display: "Vijay", aliases: ["vijay"] },
+      { display: "John Matthew", aliases: ["john matthew", "johnmatthew"] },
+      { display: "Xander", aliases: ["xander"] },
+      { display: "David", aliases: ["david"] },
+      { display: "Andrian", aliases: ["andrian", "adrian"] },
+      { display: "Paris", aliases: ["paris"] },
+      { display: "Raniah", aliases: ["raniah"] },
+      { display: "Trisha", aliases: ["trisha"] },
+      { display: "John Dave", aliases: ["john dave", "johndave"] },
+      { display: "Kritzer", aliases: ["kritzer"] },
+      { display: "Ate Joyce (Joyce)", aliases: ["ate joyce", "joyce"] },
+      { display: "Kuya Arjay (Arjay)", aliases: ["kuya arjay", "arjay"] },
+      { display: "Cassandra", aliases: ["cassandra"] },
+      { display: "Settie", aliases: ["settie"] }
+    ];
+
+    const ROSTER_18_GIFTS = [
+      { display: "Marielle", aliases: ["marielle"] },
+      { display: "Lexie", aliases: ["lexie"] },
+      { display: "Daniel", aliases: ["daniel"] },
+      { display: "Cassandra", aliases: ["cassandra"] },
+      { display: "Sancha", aliases: ["sancha"] },
+      { display: "Janessa", aliases: ["janessa"] }
+    ];
+
+    function renderGuestRosterLists() {
+      const populate = (id, list) => {
+        const ul = document.getElementById(id);
+        if (!ul) return;
+        ul.innerHTML = list.map((item, idx) =>
+          `<li><span class="roster-num">${idx + 1}.</span><span>${item.display}</span></li>`
+        ).join("");
+      };
+      populate("list18CandlesUI", ROSTER_18_CANDLES);
+      populate("list18ShotsUI", ROSTER_18_SHOTS);
+      populate("list18GiftsUI", ROSTER_18_GIFTS);
+    }
+    renderGuestRosterLists();
+
+    function checkGuest18sRoles(rawName) {
+      const cleaned = rawName.trim().toLowerCase().replace(/\s+/g, " ");
+      if (!cleaned) return [];
+
+      const matchesEntry = (entry) => {
+        return entry.aliases.some(alias => {
+          if (cleaned === alias) return true;
+          const words = cleaned.split(" ");
+          const aliasWords = alias.split(" ");
+          if (aliasWords.length === 1) {
+            return words.includes(alias);
+          }
+          return cleaned.includes(alias);
+        });
+      };
+
+      const roles = [];
+      if (ROSTER_18_CANDLES.some(matchesEntry)) roles.push("18 Candles");
+      if (ROSTER_18_SHOTS.some(matchesEntry)) roles.push("18 Shots");
+      if (ROSTER_18_GIFTS.some(matchesEntry)) roles.push("18 Gifts");
+      return roles;
+    }
+
+    function formatRolesGrammar(roles) {
+      if (roles.length === 0) return "";
+      if (roles.length === 1) return roles[0];
+      if (roles.length === 2) return `${roles[0]} and ${roles[1]}`;
+      return `${roles.slice(0, -1).join(", ")}, and ${roles[roles.length - 1]}`;
+    }
+
+    // ---------------------------------------------------------
+    // 2. SUPABASE REALTIME + INDEXEDDB/LOCALSTORAGE PERSISTENCE
+    // ---------------------------------------------------------
+    const DB_NAME = "Jenicah18thDebutDB";
+    const DB_VERSION = 1;
+    const STORE_NAME = "guest_submissions";
+    const LS_FALLBACK_KEY = "jenicah_18th_submissions_v1";
+    const LS_NOTIFY_KEY = "jenicah_18th_rsvp_notify_v1";
+
+    let supabaseClient = null;
+    let isSupabaseConfigured = false;
+    let allSubmissions = [];
+    let currentSubmissionId = null;
+    let unreadRsvpCount = 0;
+
+    if (
+      SUPABASE_URL &&
+      SUPABASE_ANON_KEY &&
+      SUPABASE_URL.startsWith("https://") &&
+      window.supabase &&
+      typeof window.supabase.createClient === "function"
+    ) {
+      supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      isSupabaseConfigured = true;
+    }
+
+    function openGuestDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) {
+          reject(new Error("IndexedDB unavailable"));
+          return;
+        }
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+        request.onupgradeneeded = (event) => {
+          const db = event.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME, { keyPath: "id" });
+          }
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+    }
+
+    function normalizeRecordFromRow(row) {
+      return {
+        id: row.id,
+        trueName: row.true_name || row.trueName || "Guest",
+        message: row.message || "",
+        photoData: row.photo_data || row.photoData || "",
+        roles: Array.isArray(row.roles) ? row.roles : [],
+        confirmedAttending: Boolean(row.confirmed_attending ?? row.confirmedAttending),
+        createdAtMs: Number(row.created_at_ms || row.createdAtMs || Date.now()),
+        confirmedAtMs: Number(row.confirmed_at_ms || row.confirmedAtMs || 0)
+      };
+    }
+
+    async function loadAllSubmissionsFromStorage() {
+      if (isSupabaseConfigured && supabaseClient) {
+        try {
+          const { data, error } = await supabaseClient
+            .from(SUPABASE_TABLE)
+            .select("*")
+            .order("created_at_ms", { ascending: false });
+          if (!error && Array.isArray(data)) {
+            allSubmissions = data.map(normalizeRecordFromRow);
+            if (IS_ADMIN_MODE) renderDevDashboard();
+            return;
+          }
+        } catch (_) {}
+      }
+
+      try {
+        const db = await openGuestDB();
+        const items = await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, "readonly");
+          const store = tx.objectStore(STORE_NAME);
+          const req = store.getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => reject(req.error);
+        });
+        items.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+        allSubmissions = items;
+      } catch (_) {
+        try {
+          const raw = localStorage.getItem(LS_FALLBACK_KEY);
+          allSubmissions = raw ? JSON.parse(raw) : [];
+        } catch (__) {
+          allSubmissions = [];
+        }
+      }
+      if (IS_ADMIN_MODE) renderDevDashboard();
+    }
+
+    async function saveSubmissionToStorage(record) {
+      const idx = allSubmissions.findIndex(item => item.id === record.id);
+      if (idx !== -1) {
+        allSubmissions[idx] = record;
+      } else {
+        allSubmissions.unshift(record);
+      }
+      allSubmissions.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+
+      // Save to Supabase if configured
+      if (isSupabaseConfigured && supabaseClient) {
+        try {
+          await supabaseClient.from(SUPABASE_TABLE).upsert({
+            id: record.id,
+            true_name: record.trueName,
+            message: record.message,
+            photo_data: record.photoData,
+            roles: record.roles,
+            confirmed_attending: record.confirmedAttending,
+            created_at_ms: record.createdAtMs,
+            confirmed_at_ms: record.confirmedAtMs || null
+          });
+        } catch (_) {}
+      }
+
+      // Always keep local IndexedDB / localStorage mirror
+      try {
+        const db = await openGuestDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, "readwrite");
+          const store = tx.objectStore(STORE_NAME);
+          const req = store.put(record);
+          req.onsuccess = () => resolve();
+          req.onerror = () => reject(req.error);
+        });
+      } catch (_) {
+        try {
+          localStorage.setItem(LS_FALLBACK_KEY, JSON.stringify(allSubmissions));
+        } catch (__) {}
+      }
+
+      if (IS_ADMIN_MODE) renderDevDashboard();
+    }
+
+    // ---------------------------------------------------------
+    // 3. STATE & STEP NAVIGATION
+    // ---------------------------------------------------------
+    let compressedPhotoDataUrl = "";
+    let guestData = {
+      name: "",
+      message: "",
+      roles: [],
+      confirmed: false
+    };
+
+    function openEnvelope() {
+      const stage = document.getElementById("envelopeStage");
+      if (stage.classList.contains("envelope-open")) return;
+
+      stage.classList.add("envelope-open");
+      startRomanticMusic();
+
+      burstConfetti(window.innerWidth / 2, window.innerHeight * 0.45, 170);
+
+      setTimeout(() => {
+        document.getElementById("stepEnvelope").classList.add("hidden");
+        document.getElementById("stepGatekeeper").classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }, 1350);
+    }
+
+    function handlePhotoSelected(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      if (!file.type.startsWith("image/")) {
+        showToast("Please select a valid image file (JPG, PNG, etc.).");
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          const MAX_DIM = 900;
+          let width = img.width;
+          let height = img.height;
+
+          if (width > height && width > MAX_DIM) {
+            height = Math.round((height * MAX_DIM) / width);
+            width = MAX_DIM;
+          } else if (height > MAX_DIM) {
+            width = Math.round((width * MAX_DIM) / height);
+            height = MAX_DIM;
+          }
+
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, width, height);
+
+          compressedPhotoDataUrl = canvas.toDataURL("image/jpeg", 0.8);
+
+          document.getElementById("photoPreviewImg").src = compressedPhotoDataUrl;
+          document.getElementById("photoUploadPrompt").classList.add("hidden");
+          document.getElementById("photoPreviewContainer").classList.remove("hidden");
+
+          validateGatekeeperForm();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function validateGatekeeperForm() {
+      const nameVal = document.getElementById("guestTrueName").value.trim();
+      const msgVal = document.getElementById("guestMessage").value.trim();
+      const hasPhoto = Boolean(compressedPhotoDataUrl);
+
+      const btn = document.getElementById("proceedInvitationBtn");
+      const hint = document.getElementById("requirementHint");
+
+      if (nameVal && msgVal && hasPhoto) {
+        btn.disabled = false;
+        hint.textContent = "Ready! Tap above to unlock Jenicah's invitation.";
+        hint.classList.add("ready");
+      } else {
+        btn.disabled = true;
+        hint.textContent = "Please complete your name, message, and photo upload to unlock the invitation.";
+        hint.classList.remove("ready");
+      }
+    }
+
+    async function handleGatekeeperSubmit(event) {
+      event.preventDefault();
+
+      const nameVal = document.getElementById("guestTrueName").value.trim();
+      const msgVal = document.getElementById("guestMessage").value.trim();
+
+      if (!nameVal || !msgVal || !compressedPhotoDataUrl) {
+        showToast("Please enter your name, leave a message, and upload a photo first.");
+        return;
+      }
+
+      const btn = document.getElementById("proceedInvitationBtn");
+      const btnText = document.getElementById("proceedBtnText");
+      btn.disabled = true;
+      btnText.textContent = "Unlocking Invitation...";
+
+      if (!isMusicPlaying) startRomanticMusic();
+
+      const matchedRoles = checkGuest18sRoles(nameVal);
+      currentSubmissionId = "guest-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7);
+
+      guestData = {
+        id: currentSubmissionId,
+        trueName: nameVal,
+        message: msgVal,
+        photoData: compressedPhotoDataUrl,
+        roles: matchedRoles,
+        confirmedAttending: false,
+        createdAtMs: Date.now()
+      };
+
+      await saveSubmissionToStorage(guestData);
+
+      populatePersonalizedCard1(nameVal, matchedRoles);
+      document.getElementById("confirmTrueNameInput").value = nameVal;
+
+      burstConfetti(window.innerWidth / 2, window.innerHeight * 0.4, 160);
+      document.getElementById("stepGatekeeper").classList.add("hidden");
+      document.getElementById("stepInvitation").classList.remove("hidden");
+      showInvitationCard(1);
+    }
+
+    function populatePersonalizedCard1(guestName, roles) {
+      const announcementEl = document.getElementById("personalizedAnnouncementText");
+      const badgesContainer = document.getElementById("roleBadgesContainer");
+
+      if (roles.length > 0) {
+        const formattedRoles = formatRolesGrammar(roles);
+        announcementEl.textContent = `"dear ${guestName} greetings i happy to announce that you are one of Jenicah's ${formattedRoles}. Now don't be shy and let's enjoy this milestone."`;
+
+        badgesContainer.innerHTML = roles.map(role => {
+          const icon = role === "18 Candles" ? "🕯️" : role === "18 Shots" ? "🥂" : "🎁";
+          return `<span class="role-badge-chip">${icon} ${role}</span>`;
+        }).join("");
+      } else {
+        announcementEl.textContent = `"dear ${guestName} greetings i happy to announce that you are warmly invited to celebrate Jenicah's 18th Debut milestone. Now don't be shy and let's enjoy this special night together!"`;
+        badgesContainer.innerHTML = `<span class="role-badge-chip">✨ Honored Debut Guest</span>`;
+      }
+    }
+
+    function showInvitationCard(cardNumber) {
+      [1, 2, 3].forEach(num => {
+        const card = document.getElementById(`invCard${num}`);
+        const dot = document.getElementById(`dotCard${num}`);
+        if (num === cardNumber) {
+          card.classList.remove("hidden");
+          dot.classList.add("active");
+        } else {
+          card.classList.add("hidden");
+          dot.classList.remove("active");
+        }
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    async function confirmGuestAttendance() {
+      const confirmedName = document.getElementById("confirmTrueNameInput").value.trim();
+      if (!confirmedName) {
+        showToast("Please enter your True Name before tapping Confirm.");
+        return;
+      }
+
+      const btn = document.getElementById("confirmAttendanceBtn");
+      btn.disabled = true;
+      btn.innerHTML = `<span>Confirming...</span>`;
+
+      const updatedRoles = checkGuest18sRoles(confirmedName);
+      guestData = {
+        ...guestData,
+        id: currentSubmissionId || ("guest-" + Date.now()),
+        trueName: confirmedName,
+        roles: updatedRoles,
+        confirmedAttending: true,
+        confirmedAtMs: Date.now()
+      };
+
+      await saveSubmissionToStorage(guestData);
+
+      // Broadcast cross-tab local notification fallback
+      try {
+        localStorage.setItem(LS_NOTIFY_KEY, JSON.stringify({
+          id: guestData.id,
+          trueName: confirmedName,
+          roles: updatedRoles,
+          timestamp: Date.now()
+        }));
+      } catch (_) {}
+
+      // If admin is testing in the same window, notify immediately
+      if (IS_ADMIN_MODE) {
+        triggerAdminRsvpNotification(confirmedName, updatedRoles);
+      }
+
+      document.getElementById("rsvpConfirmBox").classList.add("hidden");
+      const ticket = document.getElementById("rsvpConfirmedTicket");
+      ticket.classList.remove("hidden");
+      document.getElementById("confirmedGuestDisplay").textContent = confirmedName;
+      document.getElementById("confirmedRoleSummary").textContent = updatedRoles.length > 0
+        ? `Official Role: ${formatRolesGrammar(updatedRoles)}`
+        : "Official Debut Guest";
+
+      burstConfetti(window.innerWidth * 0.3, window.innerHeight * 0.45, 140);
+      burstConfetti(window.innerWidth * 0.7, window.innerHeight * 0.45, 140);
+      showToast(`Thank you, ${confirmedName}! Your attendance is confirmed.`);
+    }
+
+    // ---------------------------------------------------------
+    // 4. STRICTLY ADMIN-ONLY MODULE (?admin=jenicah2026)
+    //    Completely omitted from DOM for regular guests
+    // ---------------------------------------------------------
+    const ADMIN_18_TREASURES_ROSTER = [
+      "1. Family Representative",
+      "2. Ninang / Godmother",
+      "3. Ninong / Godparent",
+      "4. Special Childhood Mentor",
+      "5. Family Friend",
+      "6. Close Cousin",
+      "7. Aunt / Tita",
+      "8. Uncle / Tito",
+      "9. School Mentor",
+      "10. Best Friend",
+      "11. Godparent Representative",
+      "12. Family Elder",
+      "13. Sibling / Kuya / Ate",
+      "14. Special Guest",
+      "15. Close Relative",
+      "16. Family Sponsor",
+      "17. Beloved Grandparent",
+      "18. Parents' Tribute"
+    ];
+
+    function initAdminEnvironment() {
+      if (!IS_ADMIN_MODE) return;
+
+      // 1. Inject Dev View Button with Unread Notification Badge into Header
+      const headerActions = document.getElementById("headerActionsContainer");
+      if (headerActions) {
+        const devBtn = document.createElement("button");
+        devBtn.type = "button";
+        devBtn.id = "devViewTriggerBtn";
+        devBtn.className = "pill-btn";
+        devBtn.title = "Developer Dashboard (Messages, Photos, 18 Treasures & Live RSVPs)";
+        devBtn.onclick = openDevModal;
+        devBtn.innerHTML = `
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span>Dev View</span>
+          <span id="devUnreadBadge" class="unread-badge hidden">0</span>
+        `;
+        headerActions.appendChild(devBtn);
+      }
+
+      // 2. Inject Developer Dashboard Modal & Lightbox exclusively into #adminRootContainer
+      const adminRoot = document.getElementById("adminRootContainer");
+      if (adminRoot) {
+        const syncBadge = isSupabaseConfigured
+          ? `<span style="color:#34d399; font-size:0.72rem; font-weight:600;">● Supabase Realtime Connected</span>`
+          : `<span style="color:#fbbf24; font-size:0.72rem;">● Local Storage Mode (Add Supabase keys in code for cross-device sync)</span>`;
+
+        adminRoot.innerHTML = `
+          <div id="devDashboardModal" class="modal-backdrop hidden">
+            <div class="dev-modal-shell">
+              <div class="dev-header">
+                <div>
+                  <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.65rem;">
+                    <span class="font-cinzel" style="font-size:0.68rem; letter-spacing:0.16em; color:#fbbf24; text-transform:uppercase;">Main Developer Console</span>
+                    ${syncBadge}
+                  </div>
+                  <h2 class="section-heading-serif" style="color:#ffffff; font-size:1.65rem;">Jenicah's Debut — Guest Submissions &amp; Attendance</h2>
+                </div>
+                <div class="dev-toolbar">
+                  <button type="button" onclick="copyAttendeesList()" class="dev-tool-btn">Copy Confirmed Names</button>
+                  <button type="button" onclick="exportGuestDataJSON()" class="dev-tool-btn">Export Backup (JSON)</button>
+                  <label class="dev-tool-btn" style="cursor:pointer;">
+                    Import JSON
+                    <input type="file" accept=".json,application/json" class="hidden" onchange="importGuestDataJSON(event)" />
+                  </label>
+                  <button type="button" onclick="closeDevModal()" class="dev-close-btn" aria-label="Close Developer Dashboard">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="stats-grid">
+                <div class="stat-card">
+                  <p class="stat-label">Total Submissions</p>
+                  <p id="statTotalGuests" class="stat-val">0</p>
+                </div>
+                <div class="stat-card">
+                  <p class="stat-label">Confirmed Attending</p>
+                  <p id="statConfirmedGuests" class="stat-val" style="color:#34d399;">0</p>
+                </div>
+                <div class="stat-card wide-mobile">
+                  <p class="stat-label">Uploaded Photos</p>
+                  <p id="statTotalPhotos" class="stat-val" style="color:#fde68a;">0</p>
+                </div>
+              </div>
+
+              <div class="dev-tabs" style="flex-wrap:wrap;">
+                <button type="button" id="tabGalleryBtn" onclick="switchDevTab('gallery')" class="dev-tab-btn active">
+                  Messages &amp; Uploaded Photos
+                </button>
+                <button type="button" id="tabListBtn" onclick="switchDevTab('list')" class="dev-tab-btn">
+                  Confirmed Attendees List
+                </button>
+                <button type="button" id="tabTreasuresBtn" onclick="switchDevTab('treasures')" class="dev-tab-btn">
+                  18 Treasures (Admin Only)
+                </button>
+              </div>
+
+              <div id="devTabGallery" class="dev-body">
+                <div id="devSubmissionsGrid" class="submissions-grid"></div>
+              </div>
+
+              <div id="devTabList" class="dev-body hidden">
+                <div class="table-wrap">
+                  <table class="attendees-table">
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th>True Name</th>
+                        <th>18s Role(s)</th>
+                        <th>RSVP Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="devAttendeesTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div id="devTabTreasures" class="dev-body hidden">
+                <div class="roster-col" style="max-width:34rem; margin:0 auto;">
+                  <h3 class="roster-col-title">👑 18 Treasures Roster (Hidden from Guests)</h3>
+                  <ul class="roster-list">
+                    ${ADMIN_18_TREASURES_ROSTER.map(item => `<li><span>${escapeHtml(item)}</span></li>`).join("")}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="photoLightbox" onclick="closeLightbox()" class="lightbox-overlay hidden">
+            <div class="lightbox-inner" onclick="event.stopPropagation()">
+              <img id="lightboxImg" src="" alt="Full Guest Photo" />
+              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:0.75rem;">
+                <p id="lightboxCaption" style="font-size:0.88rem; color:#fde68a; font-weight:500; margin:0;"></p>
+                <a id="lightboxDownloadBtn" href="#" download="jenicah-debut-photo.jpg" class="dev-tool-btn" style="text-decoration:none;">
+                  Download Photo
+                </a>
+                <button type="button" onclick="closeLightbox()" class="gold-btn" style="padding:0.45rem 1.1rem; font-size:0.72rem;">
+                  Close
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // 3. Request Browser Notification permission for live RSVP alerts
+      if ("Notification" in window && Notification.permission === "default") {
+        Notification.requestPermission().catch(() => {});
+      }
+
+      // 4. Listen for Cross-Tab localStorage RSVP notifications
+      window.addEventListener("storage", (event) => {
+        if (event.key === LS_NOTIFY_KEY && event.newValue) {
+          try {
+            const payload = JSON.parse(event.newValue);
+            loadAllSubmissionsFromStorage();
+            triggerAdminRsvpNotification(payload.trueName, payload.roles || []);
+          } catch (_) {}
+        }
+      });
+
+      // 5. Subscribe to Supabase Realtime Postgres Changes on debut_submissions
+      if (isSupabaseConfigured && supabaseClient) {
+        supabaseClient
+          .channel("jenicah-debut-rsvps")
+          .on(
+            "postgres_changes",
+            { event: "*", schema: "public", table: SUPABASE_TABLE },
+            (payload) => {
+              const row = payload.new;
+              if (!row) return;
+              const normalized = normalizeRecordFromRow(row);
+              const existingIdx = allSubmissions.findIndex(s => s.id === normalized.id);
+              const wasAlreadyConfirmed = existingIdx !== -1 && allSubmissions[existingIdx].confirmedAttending;
+
+              if (existingIdx !== -1) {
+                allSubmissions[existingIdx] = normalized;
+              } else {
+                allSubmissions.unshift(normalized);
+              }
+              allSubmissions.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+              renderDevDashboard();
+
+              if (normalized.confirmedAttending && !wasAlreadyConfirmed) {
+                triggerAdminRsvpNotification(normalized.trueName, normalized.roles);
+              }
+            }
+          )
+          .subscribe();
+      }
+    }
+
+    function playAdminChime() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        const chimeCtx = new AudioContextClass();
+        const notes = [587.33, 880.0];
+        notes.forEach((freq, idx) => {
+          const osc = chimeCtx.createOscillator();
+          const gain = chimeCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, chimeCtx.currentTime + idx * 0.14);
+          gain.gain.setValueAtTime(0.001, chimeCtx.currentTime + idx * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.16, chimeCtx.currentTime + idx * 0.14 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, chimeCtx.currentTime + idx * 0.14 + 0.45);
+          osc.connect(gain);
+          gain.connect(chimeCtx.destination);
+          osc.start(chimeCtx.currentTime + idx * 0.14);
+          osc.stop(chimeCtx.currentTime + idx * 0.14 + 0.48);
+        });
+      } catch (_) {}
+    }
+
+    let adminAlertTimer = null;
+    function triggerAdminRsvpNotification(guestName, roles) {
+      if (!IS_ADMIN_MODE) return;
+
+      unreadRsvpCount += 1;
+      const badge = document.getElementById("devUnreadBadge");
+      if (badge) {
+        badge.textContent = unreadRsvpCount;
+        badge.classList.remove("hidden");
+      }
+
+      const roleSummary = Array.isArray(roles) && roles.length > 0
+        ? roles.join(", ")
+        : "Honored Debut Guest";
+
+      const alertBanner = document.getElementById("adminRsvpAlertBanner");
+      if (alertBanner) {
+        alertBanner.innerHTML = `
+          <div style="font-size:1.25rem; line-height:1;">🔔</div>
+          <div style="flex:1;">
+            <p class="font-cinzel" style="font-size:0.72rem; letter-spacing:0.12em; color:#6ee7b7; font-weight:700; margin:0 0 0.2rem;">
+              NEW RSVP CONFIRMED!
+            </p>
+            <p style="font-size:0.86rem; font-weight:600; color:#ffffff; margin:0;">
+              ${escapeHtml(guestName)} confirmed attendance
+            </p>
+            <p style="font-size:0.75rem; color:#a7f3d0; margin:0.15rem 0 0;">
+              Role: ${escapeHtml(roleSummary)}
+            </p>
+          </div>
+          <button type="button" onclick="openDevModal()" style="background:#10b981; color:#022c22; border:none; border-radius:0.5rem; padding:0.35rem 0.65rem; font-size:0.72rem; font-weight:700; cursor:pointer;">
+            View
+          </button>
+        `;
+        alertBanner.classList.remove("hidden");
+        clearTimeout(adminAlertTimer);
+        adminAlertTimer = setTimeout(() => {
+          alertBanner.classList.add("hidden");
+        }, 7500);
+      }
+
+      playAdminChime();
+
+      if ("Notification" in window && Notification.permission === "granted") {
+        try {
+          new Notification("New RSVP Confirmed — Jenicah's 18th", {
+            body: `${guestName} (${roleSummary}) just confirmed attendance!`
+          });
+        } catch (_) {}
+      }
+    }
+
+    function openDevModal() {
+      if (!IS_ADMIN_MODE) return;
+      const modal = document.getElementById("devDashboardModal");
+      if (!modal) return;
+      modal.classList.remove("hidden");
+
+      // Clear unread notification counter
+      unreadRsvpCount = 0;
+      const badge = document.getElementById("devUnreadBadge");
+      if (badge) badge.classList.add("hidden");
+      const alertBanner = document.getElementById("adminRsvpAlertBanner");
+      if (alertBanner) alertBanner.classList.add("hidden");
+
+      renderDevDashboard();
+    }
+
+    function closeDevModal() {
+      const modal = document.getElementById("devDashboardModal");
+      if (modal) modal.classList.add("hidden");
+    }
+
+    function switchDevTab(tab) {
+      if (!IS_ADMIN_MODE) return;
+      const tabs = {
+        gallery: { panel: "devTabGallery", btn: "tabGalleryBtn" },
+        list: { panel: "devTabList", btn: "tabListBtn" },
+        treasures: { panel: "devTabTreasures", btn: "tabTreasuresBtn" }
+      };
+      Object.entries(tabs).forEach(([key, ids]) => {
+        const panelEl = document.getElementById(ids.panel);
+        const btnEl = document.getElementById(ids.btn);
+        if (!panelEl || !btnEl) return;
+        if (key === tab) {
+          panelEl.classList.remove("hidden");
+          btnEl.classList.add("active");
+        } else {
+          panelEl.classList.add("hidden");
+          btnEl.classList.remove("active");
+        }
+      });
+    }
+
+    function renderDevDashboard() {
+      if (!IS_ADMIN_MODE) return;
+      const totalEl = document.getElementById("statTotalGuests");
+      if (!totalEl) return;
+
+      const total = allSubmissions.length;
+      const confirmed = allSubmissions.filter(s => s.confirmedAttending).length;
+      const photos = allSubmissions.filter(s => s.photoData).length;
+
+      totalEl.textContent = total;
+      document.getElementById("statConfirmedGuests").textContent = confirmed;
+      document.getElementById("statTotalPhotos").textContent = photos;
+
+      const grid = document.getElementById("devSubmissionsGrid");
+      const tbody = document.getElementById("devAttendeesTableBody");
+
+      if (total === 0) {
+        grid.innerHTML = `<p style="color:#94a3b8; font-size:0.88rem; grid-column:1 / -1; text-align:center; padding:2rem 0;">No guest submissions yet. Once invited guests submit their message &amp; photo, they will appear here automatically.</p>`;
+        tbody.innerHTML = `<tr><td colspan="4" style="padding:1.5rem; text-align:center; color:#94a3b8;">No attendees recorded yet.</td></tr>`;
+        return;
+      }
+
+      grid.innerHTML = allSubmissions.map((item, idx) => {
+        const safeName = escapeHtml(item.trueName || "Guest");
+        const safeMsg = escapeHtml(item.message || "");
+        const rolesText = (item.roles && item.roles.length > 0) ? item.roles.join(", ") : "Honored Guest";
+        const statusBadge = item.confirmedAttending
+          ? `<span class="status-pill-confirmed">Confirmed Attending</span>`
+          : `<span class="status-pill-viewed">Viewed Invitation</span>`;
+
+        return `
+          <div class="submission-card">
+            ${item.photoData ? `
+              <div class="submission-photo-box" onclick="openLightboxByIndex(${idx})">
+                <img src="${item.photoData}" alt="Photo from ${safeName}" />
+                <span class="photo-badge-overlay">Tap to Enlarge / Download</span>
+              </div>
+            ` : ''}
+            <div class="submission-content">
+              <div>
+                <div class="submission-top">
+                  <h4 class="section-heading-serif" style="color:#ffffff; font-size:1.35rem;">${safeName}</h4>
+                  ${statusBadge}
+                </div>
+                <p class="font-cinzel" style="font-size:0.7rem; color:rgba(252,211,77,0.9); margin:0;">${escapeHtml(rolesText)}</p>
+                <div class="submission-msg-box">"${safeMsg}"</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      tbody.innerHTML = allSubmissions.map((item, idx) => {
+        const safeName = escapeHtml(item.trueName || "Guest");
+        const rolesText = (item.roles && item.roles.length > 0) ? item.roles.join(", ") : "Honored Guest";
+        const statusCell = item.confirmedAttending
+          ? `<span style="color:#34d399; font-weight:600;">✔ Confirmed</span>`
+          : `<span style="color:rgba(252,211,77,0.85);">Pending Confirm</span>`;
+        return `
+          <tr>
+            <td style="color:#94a3b8;">${idx + 1}</td>
+            <td style="font-weight:600; color:#ffffff;">${safeName}</td>
+            <td style="color:#fde68a; font-size:0.78rem;">${escapeHtml(rolesText)}</td>
+            <td style="font-size:0.78rem;">${statusCell}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function copyAttendeesList() {
+      const confirmedList = allSubmissions
+        .filter(s => s.confirmedAttending)
+        .map((s, i) => `${i + 1}. ${s.trueName}${s.roles && s.roles.length ? ` (${s.roles.join(", ")})` : ""}`);
+
+      if (confirmedList.length === 0) {
+        showToast("No confirmed attendees to copy yet.");
+        return;
+      }
+
+      const textToCopy = "Jenicah's 18th Debut - Confirmed Attendees:\n" + confirmedList.join("\n");
+      const tempArea = document.createElement("textarea");
+      tempArea.value = textToCopy;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempArea);
+      showToast(`Copied ${confirmedList.length} confirmed attendee name(s) to clipboard!`);
+    }
+
+    function exportGuestDataJSON() {
+      if (allSubmissions.length === 0) {
+        showToast("No guest submissions to export yet.");
+        return;
+      }
+      const blob = new Blob([JSON.stringify(allSubmissions, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `jenicah-18th-guests-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Exported guest messages, photos & attendee list!");
+    }
+
+    async function importGuestDataJSON(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        if (!Array.isArray(parsed)) throw new Error("Invalid format");
+        let importedCount = 0;
+        for (const entry of parsed) {
+          if (entry && entry.id && entry.trueName) {
+            await saveSubmissionToStorage(entry);
+            importedCount++;
+          }
+        }
+        showToast(`Imported ${importedCount} guest submission(s)!`);
+      } catch (_) {
+        showToast("Could not import file. Please select a valid backup JSON.");
+      }
+      event.target.value = "";
+    }
+
+    function openLightboxByIndex(index) {
+      const item = allSubmissions[index];
+      if (!item || !item.photoData) return;
+      document.getElementById("lightboxImg").src = item.photoData;
+      document.getElementById("lightboxCaption").textContent = `Uploaded by ${item.trueName || "Guest"}`;
+      const dlBtn = document.getElementById("lightboxDownloadBtn");
+      dlBtn.href = item.photoData;
+      dlBtn.download = `${(item.trueName || "guest").replace(/[^a-z0-9]/gi, "_")}_jenicah_18th.jpg`;
+      document.getElementById("photoLightbox").classList.remove("hidden");
+    }
+
+    function closeLightbox() {
+      const lb = document.getElementById("photoLightbox");
+      if (lb) lb.classList.add("hidden");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Initialize Admin Environment & Load Data
+    initAdminEnvironment();
+    loadAllSubmissionsFromStorage();
+
+    // ---------------------------------------------------------
+    // 5. ROMANTIC HAPPY BIRTHDAY MUSIC (romantic_hb.mp3 or Web Audio)
+    // ---------------------------------------------------------
+    let audioCtx = null;
+    let isMusicPlaying = false;
+    let musicLoopTimer = null;
+    let externalAudioEl = null;
+    let usingExternalMp3 = false;
+
+    const ROMANTIC_HB_NOTES = [
+      { f: 261.63, d: 0.45 }, { f: 261.63, d: 0.25 }, { f: 293.66, d: 0.75 }, { f: 261.63, d: 0.75 }, { f: 349.23, d: 0.75 }, { f: 329.63, d: 1.35 },
+      { f: 261.63, d: 0.45 }, { f: 261.63, d: 0.25 }, { f: 293.66, d: 0.75 }, { f: 261.63, d: 0.75 }, { f: 392.00, d: 0.75 }, { f: 349.23, d: 1.35 },
+      { f: 261.63, d: 0.45 }, { f: 261.63, d: 0.25 }, { f: 523.25, d: 0.75 }, { f: 440.00, d: 0.75 }, { f: 349.23, d: 0.65 }, { f: 329.63, d: 0.65 }, { f: 293.66, d: 1.35 },
+      { f: 466.16, d: 0.45 }, { f: 466.16, d: 0.25 }, { f: 440.00, d: 0.75 }, { f: 349.23, d: 0.75 }, { f: 392.00, d: 0.75 }, { f: 349.23, d: 1.75 }
+    ];
+
+    function playRomanticSequence() {
+      if (!isMusicPlaying || usingExternalMp3) return;
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+
+      let currentTime = audioCtx.currentTime + 0.08;
+      let totalDuration = 0;
+
+      ROMANTIC_HB_NOTES.forEach((note) => {
+        const osc = audioCtx.createOscillator();
+        const harmonic = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(note.f, currentTime);
+
+        harmonic.type = "triangle";
+        harmonic.frequency.setValueAtTime(note.f * 2, currentTime);
+
+        const harmGain = audioCtx.createGain();
+        harmGain.gain.setValueAtTime(0.035, currentTime);
+
+        gain.gain.setValueAtTime(0.0001, currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.14, currentTime + 0.06);
+        gain.gain.exponentialRampToValueAtTime(0.0008, currentTime + note.d + 0.35);
+
+        osc.connect(gain);
+        harmonic.connect(harmGain);
+        harmGain.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(currentTime);
+        harmonic.start(currentTime);
+        osc.stop(currentTime + note.d + 0.4);
+        harmonic.stop(currentTime + note.d + 0.4);
+
+        currentTime += note.d;
+        totalDuration += note.d;
+      });
+
+      musicLoopTimer = setTimeout(() => {
+        if (isMusicPlaying && !usingExternalMp3) playRomanticSequence();
+      }, (totalDuration + 0.6) * 1000);
+    }
+
+    function startRomanticMusic() {
+      if (isMusicPlaying) return;
+      isMusicPlaying = true;
+      updateMusicUI();
+
+      // Attempt romantic_hb.mp3 if hosted alongside index.html; otherwise fall back smoothly to Web Audio synthesis
+      if (!externalAudioEl) {
+        externalAudioEl = new Audio("romantic_hb.mp3");
+        externalAudioEl.loop = true;
+      }
+
+      externalAudioEl.play()
+        .then(() => {
+          usingExternalMp3 = true;
+        })
+        .catch(() => {
+          usingExternalMp3 = false;
+          playRomanticSequence();
+        });
+    }
+
+    function toggleRomanticMusic() {
+      if (isMusicPlaying) {
+        isMusicPlaying = false;
+        clearTimeout(musicLoopTimer);
+        if (usingExternalMp3 && externalAudioEl) {
+          externalAudioEl.pause();
+        } else if (audioCtx) {
+          audioCtx.suspend();
+        }
+      } else {
+        isMusicPlaying = true;
+        if (usingExternalMp3 && externalAudioEl) {
+          externalAudioEl.play().catch(() => {
+            usingExternalMp3 = false;
+            playRomanticSequence();
+          });
+        } else {
+          if (audioCtx && audioCtx.state === "suspended") {
+            audioCtx.resume();
+          }
+          playRomanticSequence();
+        }
+      }
+      updateMusicUI();
+    }
+
+    function updateMusicUI() {
+      const iconOn = document.getElementById("musicIconOn");
+      const iconOff = document.getElementById("musicIconOff");
+      const label = document.getElementById("musicStatusLabel");
+
+      if (isMusicPlaying) {
+        iconOn.classList.remove("hidden");
+        iconOff.classList.add("hidden");
+        label.textContent = "Romantic HB Playing";
+      } else {
+        iconOn.classList.add("hidden");
+        iconOff.classList.remove("hidden");
+        label.textContent = "Play Music";
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 6. ABUNDANT FLOATING PARTICLES & CELEBRATORY CONFETTI ENGINE
+    // ---------------------------------------------------------
+    const canvas = document.getElementById("fxCanvas");
+    const ctx = canvas.getContext("2d");
+
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    window.addEventListener("resize", () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    const AMBIENT_COUNT = Math.min(150, Math.max(85, Math.floor((width * height) / 9500)));
+    const ambientParticles = Array.from({ length: AMBIENT_COUNT }, () => createAmbientParticle());
+
+    function createAmbientParticle() {
+      const colors = ["#f9e79f", "#d4af37", "#fff3c4", "#93c5fd", "#fde68a"];
+      return {
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.9 + 0.85,
+        vx: (Math.random() - 0.5) * 0.48,
+        vy: -Math.random() * 0.68 - 0.2,
+        alpha: Math.random() * 0.78 + 0.22,
+        twinkleSpeed: Math.random() * 0.032 + 0.012,
+        phase: Math.random() * Math.PI * 2,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      };
+    }
+
+    let confettiPieces = [];
+
+    function burstConfetti(originX, originY, count = 150) {
+      const palette = [
+        "#f9e79f", "#d4af37", "#f3d779", "#ffffff",
+        "#60a5fa", "#1e40af", "#fde68a", "#eab308"
+      ];
+
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 11.5 + 3.5;
+        confettiPieces.push({
+          x: originX,
+          y: originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 4.5,
+          w: Math.random() * 9.5 + 5,
+          h: Math.random() * 5.5 + 3,
+          rotation: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 14,
+          gravity: 0.22 + Math.random() * 0.1,
+          drag: 0.975,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          shape: Math.random() > 0.35 ? "rect" : "circle",
+          life: 1.0,
+          decay: 0.0048 + Math.random() * 0.0055
+        });
+      }
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, width, height);
+
+      for (let p of ambientParticles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.phase += p.twinkleSpeed;
+
+        if (p.y < -10) {
+          p.y = height + 10;
+          p.x = Math.random() * width;
+        }
+        if (p.x < -10) p.x = width + 10;
+        if (p.x > width + 10) p.x = -10;
+
+        const currentAlpha = Math.max(0.12, Math.min(1, p.alpha + Math.sin(p.phase) * 0.3));
+        ctx.save();
+        ctx.globalAlpha = currentAlpha;
+        ctx.fillStyle = p.color;
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      for (let i = confettiPieces.length - 1; i >= 0; i--) {
+        const c = confettiPieces[i];
+        c.vx *= c.drag;
+        c.vy = c.vy * c.drag + c.gravity;
+        c.x += c.vx;
+        c.y += c.vy;
+        c.rotation += c.vRot;
+        c.life -= c.decay;
+
+        if (c.life <= 0 || c.y > height + 30) {
+          confettiPieces.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        ctx.rotate((c.rotation * Math.PI) / 180);
+        ctx.globalAlpha = Math.max(0, c.life);
+        ctx.fillStyle = c.color;
+
+        if (c.shape === "rect") {
+          ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+        } else {
+          ctx.beginPath();
+          ctx.arc(0, 0, c.w / 2.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      requestAnimationFrame(animateParticles);
+    }
+
+    window.addEventListener("load", () => {
+      animateParticles();
+    });
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const banner = document.getElementById("toastBanner");
+      document.getElementById("toastMessage").textContent = msg;
+      banner.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add("hidden");
+      }, 4200);
+    }
+  </script>
+</body>
+</html>
