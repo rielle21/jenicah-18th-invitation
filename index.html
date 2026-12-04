@@ -1973,20 +1973,20 @@
       allSubmissions.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
 
       // Save to Supabase if configured
-      if (isSupabaseConfigured && supabaseClient) {
-        try {
-          await supabaseClient.from(SUPABASE_TABLE).upsert({
-            id: record.id,
-            true_name: record.trueName,
-            message: record.message,
-            photo_data: record.photoData,
-            roles: record.roles,
-            confirmed_attending: record.confirmedAttending,
-            created_at_ms: record.createdAtMs,
-            confirmed_at_ms: record.confirmedAtMs || null
-          });
-        } catch (_) {}
-      }
+if (isSupabaseConfigured && supabaseClient) {
+  try {
+    await supabaseClient.from(SUPABASE_TABLE).upsert({
+      id: record.id,
+      true_name: record.trueName,
+      message: record.message,
+      photo_data: record.photoData,
+      roles: record.roles,
+      confirmed_attending: record.confirmedAttending,
+      created_at_ms: record.createdAtMs,
+      confirmed_at_ms: record.confirmedAtMs || null
+    });
+  } catch (_) {}
+}
 
       // Always keep local IndexedDB / localStorage mirror
       try {
